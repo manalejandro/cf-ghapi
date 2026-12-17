@@ -1,0 +1,6 @@
+# Local development secrets for `wrangler dev`.
+# Copy this file to `.dev.vars` and fill in the values.
+#
+# Raise the GitHub API rate limit from 60 to 5000 requests/hour.
+# In production set it with: npx wrangler secret put GITHUB_TOKEN
+GITHUB_TOKEN=

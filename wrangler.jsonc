@@ -1,0 +1,43 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// Worker name (also used by `wrangler deploy`).
+	"name": "cf-ghapi",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-09-17",
+	// Serve the API on a dedicated custom domain.
+	"routes": [
+		{
+			"pattern": "ghapi.manalejandro.com",
+			"custom_domain": true
+		}
+	],
+	// KV is used for the visit counters and as a read-through cache for the
+	// GitHub / machines / energy upstreams.
+	"kv_namespaces": [
+		{
+			"binding": "GHAPI_KV",
+			"id": "",
+			"preview_id": ""
+		}
+	],
+	"observability": {
+		"enabled": true
+	},
+	// ---------------------------------------------------------------------------
+	// Everything below is configurable. Override per-environment if you fork the
+	// project: https://github.com/manalejandro/cf-ghapi
+	// ---------------------------------------------------------------------------
+	"vars": {
+		"GITHUB_USERNAME": "manalejandro",
+		"SITE_NAME": "ghapi",
+		"SITE_URL": "https://ghapi.manalejandro.com",
+		"SITE_TAGLINE": "Live, animated SVG cards for your GitHub README",
+		"SITE_DESCRIPTION": "ghapi renders animated SVG cards for GitHub READMEs from live data: a title banner, a Cloudflare KV visit counter, GitHub repository stats and animations, the manalejandro.com machines fleet and the real-time electricity price.",
+		"GITHUB_REPO": "manalejandro/cf-ghapi",
+		"MACHINES_API": "https://machines.manalejandro.com/api/machines",
+		"ENERGY_PRICE_API": "https://kwh.manalejandro.com/api/precio-luz",
+		"CACHE_TTL_SECONDS": "600",
+		"DEFAULT_THEME": "dark",
+		"DEFAULT_ACCENT": "emerald"
+	}
+}

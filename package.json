@@ -1,0 +1,23 @@
+{
+	"name": "cf-ghapi",
+	"version": "0.0.0",
+	"private": true,
+	"scripts": {
+		"deploy": "node scripts/prepare-wrangler.mjs && wrangler deploy --config wrangler.deploy.jsonc",
+		"dev": "node scripts/prepare-wrangler.mjs && wrangler dev --config wrangler.deploy.jsonc",
+		"start": "node scripts/prepare-wrangler.mjs && wrangler dev --config wrangler.deploy.jsonc",
+		"build": "node scripts/prepare-build.mjs && wrangler deploy --dry-run --outdir dist --config wrangler.build.jsonc",
+		"test": "vitest",
+		"test:run": "vitest run",
+		"typecheck": "tsc --noEmit",
+		"format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
+		"cf-typegen": "node scripts/prepare-wrangler.mjs && wrangler types --config wrangler.deploy.jsonc"
+	},
+	"devDependencies": {
+		"@cloudflare/vitest-plugin": "^1.4.3",
+		"prettier": "^3.9.10",
+		"typescript": "^5.9.3",
+		"vitest": "~4.1.0",
+		"wrangler": "^4"
+	}
+}
